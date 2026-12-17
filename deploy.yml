@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: software-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels: 
+      name: gamma
+  template:
+    metadata:
+      labels:
+        name: gamma
+    spec:
+      containers:
+        - name: light
+          image: nginx:alpine
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rolling-svc
+spec:
+  type: ClusterIP
+  selector:
+    name: gamma
+  ports:
+    - port: 1234
+      targetPort: 80
+      protocol: TCP

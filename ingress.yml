@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web1-app-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rolling-svc
+                port:
+                  number: 1234
+    - http: 
+        paths:
+          - path: /app
+            pathType: Prefix
+            backend:
+              service:
+                name: rolling-svc
+                port:
+                  number: 1234
